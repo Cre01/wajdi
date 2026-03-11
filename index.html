@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Cozy Pink Corner 🎀</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f3, #fff0f8, #fff7fc);
+    font-family: "Trebuchet MS", sans-serif;
+    overflow: hidden;
+  }
+
+  .room {
+    background: #fff0f7;
+    border-radius: 30px;
+    padding: 30px 40px 40px;
+    width: 450px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(255, 170, 210, 0.4);
+  }
+
+  h2 {
+    color: #ff6fa5;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .scene {
+    font-size: 60px;
+    margin-bottom: 15px;
+  }
+
+  #message {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    white-space: pre-line;
+    margin-bottom: 30px;
+    min-height: 140px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  button {
+    background: #ffc4dd;
+    border: none;
+    border-radius: 20px;
+    color: #7a3f5a;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 10px 18px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    user-select: none;
+  }
+
+  button:hover {
+    background: #ffaad0;
+    transform: scale(1.05);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.8;
+    animation: float 10s linear infinite;
+    pointer-events: none;
+  }
+
+  .flower {
+    position: absolute;
+    font-size: 16px;
+    opacity: 0.7;
+    animation: float 12s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(110vh);
+    }
+    to {
+      transform: translateY(-10vh);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="Wael Jassar - Koul Waad [ Official Video Clip ]  وائل جسار - كل وعد.mp3" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
+
+<div class="room">
+
+  <h2>Your Cozy Pink Corner 🎀</h2>
+
+  <div class="scene">🛏️ 🧸 🕯️ 🍵 🌸 🍓</div>
+
+  <div id="message">
+hi my love 💗  
+i just want you to know how incredibly special you are 🧸🌸  
+even on tough days, you shine brighter than the stars ✨  
+soft rain falls outside 🌧️, a warm cup of tea is beside you 🍵,  
+and your little teddy is here to remind you 🤍  
+that you are so deeply, endlessly loved 💖  
+more than words can ever say 💕  
+please take a moment to breathe, relax, and feel all the love surrounding you 💞  
+you mean the world to me, always and forever 💗
+  </div>
+
+  <div class="controls">
+    <button onclick="playMusic()">Play Music 🎵</button>
+    <button onclick="hug()">Soft Hug 🤍</button>
+    <button onclick="snack()">Sweet Snack 🍓</button>
+    <button onclick="tea()">Warm Tea 🫖</button>
+    <button onclick="note()">Love Note 💌</button>
+    <button onclick="finalMessage()">Final Hug 💞</button>
+  </div>
+
+</div>
+
+<script>
+  const music = document.getElementById("music");
+
+  // Play music when button is clicked
+  function playMusic() {
+    music.play();
+  }
+
+  // Message buttons
+  function hug() {
+    document.getElementById("message").innerText =
+      "A gentle hug appears 🤍 imagine me holding you softly.";
+    heartBurst();
+  }
+
+  function snack() {
+    document.getElementById("message").innerText =
+      "Here's a sweet snack 🍓 just for you. Enjoy it slowly!";
+    heartBurst();
+  }
+
+  function tea() {
+    document.getElementById("message").innerText =
+      "Warm tea 🫖 appears beside you. Sip and relax 💗";
+    heartBurst();
+  }
+
+  function note() {
+    document.getElementById("message").innerText =
+      "Little love note 💌: You're beautiful, strong, and I'm always here for you 💖";
+    heartBurst();
+  }
+
+  // Final heartfelt message
+  function finalMessage() {
+    document.getElementById("message").innerText =
+      "My love 💗\n" +
+      "I just want you to know how incredibly special you are 🧸🌸\n" +
+      "Being with you, holding you, and cuddling you is all I dream of 🤍\n" +
+      "Even when days feel heavy, you light up my world ✨\n" +
+      "So take a deep breath, relax, and feel all the love I have for you 💖\n" +
+      "I'm always here, and I want nothing more than to be close to you 💕\n" +
+      "You mean everything to me 💞";
+    heartBurst();
+  }
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 5 + 7 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 14000);
+  }
+  setInterval(createHeart, 700);
+
+  // Floating flowers
+  function createFlower() {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = Math.random() * 6 + 8 + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 14000);
+  }
+  setInterval(createFlower, 1200);
+
+  // Heart burst on button click
+  function heartBurst() {
+    for (let i = 0; i < 8; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "💖";
+      h.style.left = window.innerWidth / 2 + (Math.random() * 200 - 100) + "px";
+      h.style.top = window.innerHeight / 2 + (Math.random() * 200 - 100) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1200);
+    }
+  }
+</script>
+</body>
+</html>
